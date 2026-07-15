@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>From Java Classroom to Production Codebase · Diya Kumari</title>
+<meta name="description" content="What changed when I moved from writing Java for assignments to shipping Node.js APIs on a real team during my internship at Jyesta Corporate." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">☰</button>
+    <nav class="nav-links" id="navlinks">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="blog.html">Blog</a>
+      <a class="hire" href="mailto:diya.katihar@gmail.com">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ARTICLE -->
+<article class="article">
+  <div class="article-wrap">
+    <a href="index.html#blog" class="back-link">← Back to home</a>
+    <div class="article-cat">My journey</div>
+    <h1 class="reveal">From Java Classroom to Production Codebase</h1>
+    <div class="article-meta">
+      <span>Diya Kumari</span>
+      <span class="sep"></span>
+      <span>5 min read</span>
+    </div>
+    <hr class="article-divider" />
+
+    <div class="prose reveal">
+      <p>My programming education started where most do: Java, data structures, OOP, and DBMS, graded on whether the output matched the expected output. Then I spent three months as a full-stack development intern at <strong>Jyesta Corporate</strong>, writing Node.js and Express APIs against MySQL in a codebase I shared with other people. Both are called "writing code." They are not the same activity.</p>
+
+      <h2>In class, the code ends when it runs</h2>
+      <p>An assignment has a clean lifecycle. You write it, it produces the right answer, you submit it, and it is never seen again. Nobody inherits it. Nobody runs it next year. That shapes habits you do not notice you are forming: single letter variables, no error handling, and structure that only makes sense in your head.</p>
+      <p>None of that survives contact with a shared repository, where someone else has to read your code without your head available for reference.</p>
+      <blockquote>
+        <p>An assignment is finished when it runs once. Production code is finished when someone else can change it safely.</p>
+      </blockquote>
+
+      <h2>The things nobody grades</h2>
+      <p>The gap between the two showed up in the parts no exam had ever tested:</p>
+      <ul>
+        <li><strong>Naming.</strong> In class it does not matter. In a shared codebase, a clear name is documentation that never goes stale.</li>
+        <li><strong>Error handling.</strong> My assignments assumed valid input. Real requests arrive malformed, duplicated, or missing fields, and the API still has to answer sensibly.</li>
+        <li><strong>Git.</strong> Not the commands, but the discipline: small commits, meaningful messages, and never breaking the branch that other people are building on.</li>
+        <li><strong>Reading more than writing.</strong> Most of my first days were spent understanding existing code, not adding to it. That ratio never really reversed.</li>
+      </ul>
+
+      <h2>Testing changed what "done" means</h2>
+      <p>The most useful habit I picked up was refusing to call an endpoint done just because it returned a 200 once. Developing and testing APIs meant deliberately trying to break them: wrong types, missing tokens, records that do not exist.</p>
+      <pre><code>// The cases my assignments never covered.
+if (!email || !password) {
+  return res.status(400).json({ error: "Email and password are required" });
+}</code></pre>
+      <p>Two lines, zero cleverness, and exactly the sort of thing that separates code that works from code that holds up.</p>
+
+      <h2>What the classroom actually gave me</h2>
+      <p>It would be easy to conclude that coursework was wasted, and that would be wrong. Data structures gave me the instinct for what will be slow. OOP taught me how to draw boundaries between pieces of a system. DBMS is the direct reason schema design felt natural when I built my own project on MySQL.</p>
+      <p>The fundamentals were solid. What they could not teach was the context around the code: other people, changing requirements, and a codebase that outlives the moment it was written.</p>
+
+      <h2>If you are somewhere between the two</h2>
+      <ul>
+        <li><strong>Build something you deploy.</strong> Getting it live surfaces every lesson coursework skips.</li>
+        <li><strong>Write code for a reader.</strong> Assume someone else opens the file in six months. It will be you.</li>
+        <li><strong>Break your own work on purpose</strong> before someone else finds the crack.</li>
+        <li><strong>Keep the fundamentals.</strong> They are the reason the new things click quickly.</li>
+      </ul>
+      <p>The syllabus taught me how to make a program work. The internship taught me how to make it survive, and I am still learning the second one.</p>
+    </div>
+
+    <div class="article-cta reveal">
+      <p><strong>Open to full-time roles and freelance projects.</strong> I would love to hear what you are building.</p>
+      <a class="btn btn-primary" href="mailto:diya.katihar@gmail.com">Get in touch</a>
+    </div>
+
+    <div class="more-link">
+      <a href="index.html#blog">← Back to home</a>
+    </div>
+  </div>
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <nav class="foot-links">
+      <a href="https://www.linkedin.com/in/diya-sharma-0087ab241" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Diya1422" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:diya.katihar@gmail.com">Email</a>
+    </nav>
+    <div class="copy">© <span id="year"></span> Diya Kumari · Full-Stack Web Developer</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i%3)*0.06 + 's';
+    io.observe(el);
+  });
+  document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{
+    document.getElementById('navlinks').classList.remove('show');
+  }));
+</script>
+</body>
+</html>

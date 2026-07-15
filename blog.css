@@ -1,0 +1,217 @@
+/* ==========================================================================
+   blog.css - shared styles for Diya Kumari's blog pages.
+   Reuses the exact design tokens from the portfolio index.html so every
+   blog page matches the main site's UI.
+   ========================================================================== */
+
+:root{
+  --bg:#0a0e14;
+  --bg-soft:#0d121a;
+  --surface:#111823;
+  --card:#141c28;
+  --card-hover:#18222f;
+  --border:#1e2836;
+  --border-soft:#19222e;
+  --text:#e8eef4;
+  --muted:#93a1b2;
+  --muted-dim:#67748559;
+  --accent:#3ddc97;
+  --accent-2:#38bdf8;
+  --accent-glow:rgba(61,220,151,.14);
+  --purple:#a78bfa;
+  --amber:#fbbf24;
+  --max:1120px;
+  --radius:16px;
+  --radius-sm:11px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(650px 400px at 78% -5%, rgba(56,189,248,.10), transparent 60%),
+    radial-gradient(700px 450px at 12% 8%, var(--accent-glow), transparent 62%);
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.12}
+::selection{background:var(--accent);color:#04120b}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- Nav (identical to main site) ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(10,14,20,.72);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk",sans-serif;font-weight:600}
+.brand .mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),#2bbf80);
+  color:#04120b;font-weight:700;font-size:.82rem;letter-spacing:.02em;
+  box-shadow:0 4px 16px -4px var(--accent-glow);
+}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  color:var(--muted);font-size:.92rem;font-weight:500;
+  padding:8px 14px;border-radius:9px;transition:color .18s,background .18s;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.nav-links a.hire{
+  color:#04120b;background:var(--accent);font-weight:600;
+  padding:9px 18px;
+}
+.nav-links a.hire:hover{background:#57e6ab;color:#04120b}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:9px;
+  width:42px;height:40px;color:var(--text);cursor:pointer;font-size:1.1rem}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;
+  padding:13px 24px;border-radius:11px;transition:transform .16s,background .16s,border-color .16s;
+  border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#04120b}
+.btn-primary:hover{background:#57e6ab;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ---------- Section shell ---------- */
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.6}
+.sec-lead{color:var(--muted);max-width:56ch;font-size:1.02rem;margin-bottom:46px}
+
+/* ---------- Blog index grid (reused from main site) ---------- */
+.blog-head{padding:70px 0 10px}
+.blog-head h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:700;margin-bottom:14px}
+.blog-head h1 .dim{color:var(--muted)}
+
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:40px}
+.post{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 24px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;
+}
+.post:hover{transform:translateY(-4px);border-color:rgba(61,220,151,.35)}
+.post .cat{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.post h3{font-size:1.14rem;font-weight:600;margin-bottom:10px;line-height:1.25}
+.post p{color:var(--muted);font-size:.9rem;flex:1;margin-bottom:18px}
+.post .read{color:var(--accent);font-weight:600;font-size:.85rem;display:inline-flex;gap:7px;transition:gap .18s}
+.post:hover .read{gap:11px}
+
+/* ---------- Article page ---------- */
+.article{padding:56px 0 20px}
+.article-wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;color:var(--muted);
+  font-size:.88rem;font-weight:500;margin-bottom:30px;transition:gap .18s,color .18s;
+}
+.back-link:hover{color:var(--accent);gap:12px}
+.article-cat{
+  font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;
+}
+.article h1{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-bottom:18px}
+.article-meta{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  color:var(--muted);font-size:.86rem;margin-bottom:14px;
+  font-family:"JetBrains Mono",monospace;
+}
+.article-meta .sep{width:4px;height:4px;border-radius:50%;background:var(--muted);opacity:.5}
+.article-divider{border:none;border-top:1px solid var(--border);margin:34px 0}
+
+/* ---------- Article prose ---------- */
+.prose{color:var(--muted);font-size:1.03rem;line-height:1.8}
+.prose p{margin-bottom:20px}
+.prose strong{color:var(--text);font-weight:600}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(61,220,151,.4)}
+.prose a:hover{text-decoration-color:var(--accent)}
+.prose h2{
+  font-size:1.5rem;font-weight:600;color:var(--text);
+  margin:40px 0 14px;letter-spacing:-.02em;
+}
+.prose h3{font-size:1.18rem;font-weight:600;color:var(--text);margin:30px 0 10px}
+.prose ul,.prose ol{margin:0 0 20px;padding-left:22px}
+.prose li{margin-bottom:9px}
+.prose li::marker{color:var(--accent)}
+.prose blockquote{
+  border-left:3px solid var(--accent);
+  background:var(--surface);
+  padding:16px 22px;margin:0 0 22px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  color:var(--text);
+}
+.prose blockquote p{margin:0}
+.prose code{
+  font-family:"JetBrains Mono",monospace;font-size:.86em;
+  background:var(--surface);border:1px solid var(--border-soft);
+  padding:2px 7px;border-radius:6px;color:var(--accent);
+}
+.prose pre{
+  background:linear-gradient(180deg,#0f1620,#0c121b);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;margin:0 0 24px;overflow-x:auto;
+  font-family:"JetBrains Mono",monospace;font-size:.84rem;line-height:1.7;
+}
+.prose pre code{background:none;border:none;padding:0;color:var(--text);font-size:.84rem}
+
+/* ---------- Article footer / next steps ---------- */
+.article-cta{
+  margin:44px 0 10px;padding:30px;
+  background:linear-gradient(180deg,var(--surface),var(--bg-soft));
+  border:1px solid var(--border);border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+.article-cta p{color:var(--muted);font-size:.98rem;margin:0}
+.article-cta strong{color:var(--text)}
+
+.more-link{margin:36px 0 0;text-align:center}
+.more-link a{color:var(--accent);font-weight:600;font-size:.95rem}
+
+/* ---------- Footer (identical to main site) ---------- */
+footer{border-top:1px solid var(--border-soft);padding:40px 0;margin-top:40px}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-size:.88rem;transition:color .18s}
+.foot-links a:hover{color:var(--accent)}
+.copy{color:var(--muted);font-size:.84rem}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .blog-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-links.show{
+    display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;
+    background:rgba(10,14,20,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+    padding:14px 24px;gap:4px;align-items:stretch;
+  }
+  .nav-links.show a{padding:12px 14px}
+  .nav-toggle{display:grid;place-items:center}
+  .blog-grid{grid-template-columns:1fr}
+  .article-cta{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}

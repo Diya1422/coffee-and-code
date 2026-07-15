@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What I'd Tell a Student Chasing a Dev Role · Diya Kumari</title>
+<meta name="description" content="Honest career notes from an MCA student and full-stack developer: why one deployed project beats ten tutorials, and what actually gets you a callback." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">☰</button>
+    <nav class="nav-links" id="navlinks">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="blog.html">Blog</a>
+      <a class="hire" href="mailto:diya.katihar@gmail.com">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ARTICLE -->
+<article class="article">
+  <div class="article-wrap">
+    <a href="index.html#blog" class="back-link">← Back to home</a>
+    <div class="article-cat">Career</div>
+    <h1 class="reveal">What I'd Tell a Student Chasing a Dev Role</h1>
+    <div class="article-meta">
+      <span>Diya Kumari</span>
+      <span class="sep"></span>
+      <span>5 min read</span>
+    </div>
+    <hr class="article-divider" />
+
+    <div class="prose reveal">
+      <p>I am writing this as someone still in the middle of it: an MCA student with one internship behind me and a job search ahead. So this is not advice from the finish line. It is what I wish someone had told me eighteen months ago, when I thought the path to a developer job was a longer list of tutorials.</p>
+
+      <h2>One deployed project beats ten tutorials</h2>
+      <p>Following a tutorial feels productive because the code compiles and the app appears. But you did not make a hundred small decisions; someone else did, and you typed them. The learning lives in the decisions.</p>
+      <p>The first time I built something on my own, everything the tutorial had quietly handled came due at once: what happens when the token expires, what the database should do when a record is deleted, why the thing that worked locally broke the moment it was deployed. That is the actual curriculum, and it only starts when the tutorial ends.</p>
+      <blockquote>
+        <p>A recruiter cannot tell whether you finished a course. They can open a link and see something you built running.</p>
+      </blockquote>
+
+      <h2>Deploy it, even if it is small</h2>
+      <p>An app on <code>localhost</code> is a claim. An app with a URL is evidence. Deploying forces you through environment variables, a production database, and a build that has to succeed without you watching, which is exactly the set of skills interviews probe and coursework skips.</p>
+      <p>The scope does not need to be impressive. Two real projects that are genuinely live say more than five ambitious repos with an empty README and no deploy.</p>
+
+      <h2>Depth beats a longer skills list</h2>
+      <p>It is tempting to list every technology you have touched, because a longer list feels safer. It is not. In an interview, one honest sentence about a bug you fought and fixed does more than a row of logos you can only describe from the homepage.</p>
+      <p>What I would rather be able to say: I designed this schema and here is why it has these tables. I secured these routes with JWT and here is what the middleware does. I broke this endpoint on purpose and here is what I found. Those answers only exist if you built the thing.</p>
+
+      <h2>Be findable and be specific</h2>
+      <ul>
+        <li><strong>Put your work where a link reaches it.</strong> A GitHub repo with a README that explains what it does and how to run it.</li>
+        <li><strong>Say what you actually did.</strong> Not "worked on the backend" but "built JWT auth and the REST layer over MySQL."</li>
+        <li><strong>Keep your name consistent</strong> across your portfolio, GitHub, and LinkedIn. Small friction costs you.</li>
+        <li><strong>Apply before you feel ready.</strong> Nobody feels ready. The list of things you do not know never empties.</li>
+      </ul>
+
+      <h2>The fundamentals are not a detour</h2>
+      <p>When you are anxious to be employable, data structures and DBMS can feel like a delay standing between you and the framework everyone is hiring for. They are not. Frameworks change every couple of years; understanding why a query is slow or how to model a relationship does not. The fundamentals are the reason each new tool takes days to learn instead of months.</p>
+
+      <h2>The honest part</h2>
+      <p>Nobody hands you the confidence. It shows up after you build something, break it, fix it, and ship it anyway. Do that a few times and the question changes from "am I good enough for this role" to "here is what I built, let me walk you through it." That shift is the whole thing.</p>
+    </div>
+
+    <div class="article-cta reveal">
+      <p><strong>Also early in your career?</strong> I am always happy to connect and compare notes.</p>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/diya-sharma-0087ab241" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+
+    <div class="more-link">
+      <a href="index.html#blog">← Back to home</a>
+    </div>
+  </div>
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <nav class="foot-links">
+      <a href="https://www.linkedin.com/in/diya-sharma-0087ab241" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Diya1422" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:diya.katihar@gmail.com">Email</a>
+    </nav>
+    <div class="copy">© <span id="year"></span> Diya Kumari · Full-Stack Web Developer</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i%3)*0.06 + 's';
+    io.observe(el);
+  });
+  document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{
+    document.getElementById('navlinks').classList.remove('show');
+  }));
+</script>
+</body>
+</html>

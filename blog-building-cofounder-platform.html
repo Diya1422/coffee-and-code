@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building a Full-Stack Co-Founder Platform · Diya Kumari</title>
+<meta name="description" content="How I built the Startup Co-Founder Finder: designing the MySQL schema, securing it with JWT auth, and shipping REST APIs for profiles and co-founder requests." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">☰</button>
+    <nav class="nav-links" id="navlinks">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="blog.html">Blog</a>
+      <a class="hire" href="mailto:diya.katihar@gmail.com">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ARTICLE -->
+<article class="article">
+  <div class="article-wrap">
+    <a href="index.html#blog" class="back-link">← Back to home</a>
+    <div class="article-cat">Project deep dive</div>
+    <h1 class="reveal">Building a Full-Stack Co-Founder Platform</h1>
+    <div class="article-meta">
+      <span>Diya Kumari</span>
+      <span class="sep"></span>
+      <span>6 min read</span>
+    </div>
+    <hr class="article-divider" />
+
+    <div class="prose reveal">
+      <p>The idea behind the <strong>Startup Co-Founder Finder</strong> is simple to say and surprisingly involved to build: a founder should be able to post an idea, browse other founders, and send a co-founder request. Underneath that one sentence sit user accounts, real relationships between records, and a security problem you cannot hand-wave. Here is how I built it and what each decision cost me.</p>
+
+      <h2>Starting with the schema, not the screens</h2>
+      <p>It is tempting to open a React file first because the UI is the visible part. I started with the MySQL schema instead, because every screen I could imagine was really just a question about data: who is this user, which idea belongs to them, and who has requested to join it?</p>
+      <p>Writing that down first turned vague features into concrete tables: users, startup ideas, and co-founder requests, with requests referencing both a sender and an idea. Once the relationships were clear, the API practically wrote itself. Getting this wrong early is expensive, because every route and every component inherits the mistake.</p>
+      <blockquote>
+        <p>The schema is the real design document. Screens change constantly; the shape of your data does not.</p>
+      </blockquote>
+
+      <h2>Authentication was the part I refused to fake</h2>
+      <p>A platform where people post ideas and reach out to strangers has no excuse for weak auth. I built registration and login with <strong>JWT</strong>, hashing passwords before they ever reach the database and issuing a signed token on successful login.</p>
+      <p>The token then guards every route that touches someone's data. The pattern is boring on purpose:</p>
+      <pre><code>// Verify the token before any protected route runs.
+function auth(req, res, next) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ error: "No token provided" });
+
+  try {
+    req.user = jwt.verify(token, process.env.SECRET);
+    next();
+  } catch {
+    return res.status(401).json({ error: "Invalid or expired token" });
+  }
+}</code></pre>
+      <p>One middleware, applied everywhere it matters. The lesson that stuck: authentication is not a feature you bolt on at the end. It shapes how every route is written, so it belongs in the foundation.</p>
+
+      <h2>REST APIs against real data</h2>
+      <p>With auth in place, the rest of the backend became full CRUD over the schema: creating and editing profiles, posting ideas, sending co-founder requests, and handling applications. Node.js and Express handled the routing; MySQL held the truth.</p>
+      <p>What I learned here is how much of backend work is <strong>validation and failure cases</strong> rather than the happy path. What happens when someone requests to join their own idea? When a record was deleted a second ago? When two requests arrive at once? Writing the endpoint takes an hour. Making it trustworthy takes longer, and that difference is most of the job.</p>
+
+      <h2>Wiring it to a responsive UI</h2>
+      <p>Only after the API returned reliable data did I connect it to the front end. Because the contract was already settled, the UI work was mostly about states: loading, empty, error, and success. Every screen needs all four, and the last one is the easiest.</p>
+
+      <h2>What I would do differently</h2>
+      <ul>
+        <li><strong>Write the schema down first.</strong> It saved me from rewriting routes later.</li>
+        <li><strong>Treat auth as infrastructure</strong>, not a feature to add at the end.</li>
+        <li><strong>Budget real time for validation.</strong> The unhappy paths are the work.</li>
+        <li><strong>Commit early and often.</strong> Versioning on GitHub from day one made every risky change reversible.</li>
+      </ul>
+      <p>The project is on GitHub if you want to read the code rather than my description of it. Building it taught me more about backend engineering than any single course did, mostly because nothing here could be faked. The database either had the right rows or it did not.</p>
+    </div>
+
+    <div class="article-cta reveal">
+      <p><strong>Want to see the code?</strong> The full project is up on GitHub.</p>
+      <a class="btn btn-primary" href="https://github.com/Diya1422/startup-cofounder-finder" target="_blank" rel="noopener">View the repo</a>
+    </div>
+
+    <div class="more-link">
+      <a href="index.html#blog">← Back to home</a>
+    </div>
+  </div>
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <nav class="foot-links">
+      <a href="https://www.linkedin.com/in/diya-sharma-0087ab241" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Diya1422" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:diya.katihar@gmail.com">Email</a>
+    </nav>
+    <div class="copy">© <span id="year"></span> Diya Kumari · Full-Stack Web Developer</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i%3)*0.06 + 's';
+    io.observe(el);
+  });
+  document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{
+    document.getElementById('navlinks').classList.remove('show');
+  }));
+</script>
+</body>
+</html>

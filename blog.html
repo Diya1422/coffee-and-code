@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog · Diya Kumari, Full-Stack Web Developer</title>
+<meta name="description" content="Notes on building and shipping: code, projects, and lessons learned by Diya Kumari, full-stack web developer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">☰</button>
+    <nav class="nav-links" id="navlinks">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="blog.html">Blog</a>
+      <a class="hire" href="mailto:diya.katihar@gmail.com">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BLOG HEAD -->
+<section class="blog-head">
+  <div class="wrap reveal">
+    <div class="eyebrow">From the blog</div>
+    <h1>Notes on building <span class="dim">&amp; shipping.</span></h1>
+    <p class="sec-lead">Code, projects, and lessons learned from taking side projects and internal tools to done.</p>
+  </div>
+</section>
+
+<!-- POSTS -->
+<div class="wrap">
+  <div class="blog-grid">
+    <a class="post reveal" href="blog-building-cofounder-platform.html">
+      <div class="cat">Project deep dive</div>
+      <h3>Building a Full-Stack Co-Founder Platform</h3>
+      <p>How I built the Startup Co-Founder Finder: designing the MySQL schema first, securing it with JWT auth, and shipping REST APIs for profiles and requests.</p>
+      <span class="read">Read article →</span>
+    </a>
+    <a class="post reveal" href="blog-classroom-to-production.html">
+      <div class="cat">My journey</div>
+      <h3>From Java Classroom to Production Codebase</h3>
+      <p>What changed when I moved from writing Java for assignments to shipping Node.js APIs on a real team during my internship at Jyesta Corporate.</p>
+      <span class="read">Read article →</span>
+    </a>
+    <a class="post reveal" href="blog-student-to-developer.html">
+      <div class="cat">Career</div>
+      <h3>What I'd Tell a Student Chasing a Dev Role</h3>
+      <p>Honest career notes from an MCA student: why one deployed project beats ten tutorials, and what actually gets you a callback.</p>
+      <span class="read">Read article →</span>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-inner">
+    <a href="index.html#top" class="brand"><span class="mark">DK</span> Diya Kumari</a>
+    <nav class="foot-links">
+      <a href="https://www.linkedin.com/in/diya-sharma-0087ab241" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Diya1422" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:diya.katihar@gmail.com">Email</a>
+    </nav>
+    <div class="copy">© <span id="year"></span> Diya Kumari · Full-Stack Web Developer</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (i%3)*0.06 + 's';
+    io.observe(el);
+  });
+  document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{
+    document.getElementById('navlinks').classList.remove('show');
+  }));
+</script>
+</body>
+</html>
